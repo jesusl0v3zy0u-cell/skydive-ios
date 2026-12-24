@@ -34,7 +34,7 @@ jobs:
     # Deliberately opt-in because macOS minutes may count against the account.
     if: github.event_name == 'workflow_dispatch'
     runs-on: xcode-27
-    steps:
+    steps: &ios-steps
       - uses: actions/checkout@v4
       - name: Prepare build tools
         run: |
@@ -59,3 +59,59 @@ jobs:
           name: unsigned-cell-use-demo
           path: .build/cell-use-demo-unsigned.ipa
           if-no-files-found: error
+  # GitHub cancels a job after 15 minutes when no xcode-27 runner is free.
+  ios-build-2:
+    needs: ios-build
+    if: always() && needs.ios-build.result == 'cancelled'
+    runs-on: xcode-27
+    steps: *ios-steps
+  ios-build-3:
+    needs: ios-build-2
+    if: always() && needs.ios-build-2.result == 'cancelled'
+    runs-on: xcode-27
+    steps: *ios-steps
+  ios-build-4:
+    needs: ios-build-3
+    if: always() && needs.ios-build-3.result == 'cancelled'
+    runs-on: xcode-27
+    steps: *ios-steps
+  ios-build-5:
+    needs: ios-build-4
+    if: always() && needs.ios-build-4.result == 'cancelled'
+    runs-on: xcode-27
+    steps: *ios-steps
+  ios-build-6:
+    needs: ios-build-5
+    if: always() && needs.ios-build-5.result == 'cancelled'
+    runs-on: xcode-27
+    steps: *ios-steps
+  ios-build-7:
+    needs: ios-build-6
+    if: always() && needs.ios-build-6.result == 'cancelled'
+    runs-on: xcode-27
+    steps: *ios-steps
+  ios-build-8:
+    needs: ios-build-7
+    if: always() && needs.ios-build-7.result == 'cancelled'
+    runs-on: xcode-27
+    steps: *ios-steps
+  ios-build-9:
+    needs: ios-build-8
+    if: always() && needs.ios-build-8.result == 'cancelled'
+    runs-on: xcode-27
+    steps: *ios-steps
+  ios-build-10:
+    needs: ios-build-9
+    if: always() && needs.ios-build-9.result == 'cancelled'
+    runs-on: xcode-27
+    steps: *ios-steps
+  ios-build-11:
+    needs: ios-build-10
+    if: always() && needs.ios-build-10.result == 'cancelled'
+    runs-on: xcode-27
+    steps: *ios-steps
+  ios-build-12:
+    needs: ios-build-11
+    if: always() && needs.ios-build-11.result == 'cancelled'
+    runs-on: xcode-27
+    steps: *ios-steps
