@@ -34,7 +34,11 @@ jobs:
     # Deliberately opt-in because macOS minutes may count against the account.
     if: github.event_name == 'workflow_dispatch'
     runs-on: xcode-27
+    outputs:
+      started: ${{ steps.runner.outputs.started }}
     steps: &ios-steps
+      - id: runner
+        run: echo "started=true" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - name: Prepare build tools
         run: |
@@ -62,56 +66,78 @@ jobs:
   # GitHub cancels a job after 15 minutes when no xcode-27 runner is free.
   ios-build-2:
     needs: ios-build
-    if: always() && needs.ios-build.result == 'cancelled'
+    if: always() && needs.ios-build.result != 'skipped' && needs.ios-build.outputs.started != 'true'
     runs-on: xcode-27
+    outputs:
+      started: ${{ steps.runner.outputs.started }}
     steps: *ios-steps
   ios-build-3:
     needs: ios-build-2
-    if: always() && needs.ios-build-2.result == 'cancelled'
+    if: always() && needs.ios-build-2.result != 'skipped' && needs.ios-build-2.outputs.started != 'true'
     runs-on: xcode-27
+    outputs:
+      started: ${{ steps.runner.outputs.started }}
     steps: *ios-steps
   ios-build-4:
     needs: ios-build-3
-    if: always() && needs.ios-build-3.result == 'cancelled'
+    if: always() && needs.ios-build-3.result != 'skipped' && needs.ios-build-3.outputs.started != 'true'
     runs-on: xcode-27
+    outputs:
+      started: ${{ steps.runner.outputs.started }}
     steps: *ios-steps
   ios-build-5:
     needs: ios-build-4
-    if: always() && needs.ios-build-4.result == 'cancelled'
+    if: always() && needs.ios-build-4.result != 'skipped' && needs.ios-build-4.outputs.started != 'true'
     runs-on: xcode-27
+    outputs:
+      started: ${{ steps.runner.outputs.started }}
     steps: *ios-steps
   ios-build-6:
     needs: ios-build-5
-    if: always() && needs.ios-build-5.result == 'cancelled'
+    if: always() && needs.ios-build-5.result != 'skipped' && needs.ios-build-5.outputs.started != 'true'
     runs-on: xcode-27
+    outputs:
+      started: ${{ steps.runner.outputs.started }}
     steps: *ios-steps
   ios-build-7:
     needs: ios-build-6
-    if: always() && needs.ios-build-6.result == 'cancelled'
+    if: always() && needs.ios-build-6.result != 'skipped' && needs.ios-build-6.outputs.started != 'true'
     runs-on: xcode-27
+    outputs:
+      started: ${{ steps.runner.outputs.started }}
     steps: *ios-steps
   ios-build-8:
     needs: ios-build-7
-    if: always() && needs.ios-build-7.result == 'cancelled'
+    if: always() && needs.ios-build-7.result != 'skipped' && needs.ios-build-7.outputs.started != 'true'
     runs-on: xcode-27
+    outputs:
+      started: ${{ steps.runner.outputs.started }}
     steps: *ios-steps
   ios-build-9:
     needs: ios-build-8
-    if: always() && needs.ios-build-8.result == 'cancelled'
+    if: always() && needs.ios-build-8.result != 'skipped' && needs.ios-build-8.outputs.started != 'true'
     runs-on: xcode-27
+    outputs:
+      started: ${{ steps.runner.outputs.started }}
     steps: *ios-steps
   ios-build-10:
     needs: ios-build-9
-    if: always() && needs.ios-build-9.result == 'cancelled'
+    if: always() && needs.ios-build-9.result != 'skipped' && needs.ios-build-9.outputs.started != 'true'
     runs-on: xcode-27
+    outputs:
+      started: ${{ steps.runner.outputs.started }}
     steps: *ios-steps
   ios-build-11:
     needs: ios-build-10
-    if: always() && needs.ios-build-10.result == 'cancelled'
+    if: always() && needs.ios-build-10.result != 'skipped' && needs.ios-build-10.outputs.started != 'true'
     runs-on: xcode-27
+    outputs:
+      started: ${{ steps.runner.outputs.started }}
     steps: *ios-steps
   ios-build-12:
     needs: ios-build-11
-    if: always() && needs.ios-build-11.result == 'cancelled'
+    if: always() && needs.ios-build-11.result != 'skipped' && needs.ios-build-11.outputs.started != 'true'
     runs-on: xcode-27
+    outputs:
+      started: ${{ steps.runner.outputs.started }}
     steps: *ios-steps
